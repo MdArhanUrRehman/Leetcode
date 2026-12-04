@@ -3,10 +3,7 @@ class Solution {
         int n = s.length();
 
         for(int i=0; i<=n/2; i++){
-            int firstChar = s.charAt(i);
-            int secondChar = s.charAt(n-i-1);
-
-            if(firstChar == secondChar){
+            if(s.charAt(i) == s.charAt(n-i-1)){
                 return i;
             }
         }
