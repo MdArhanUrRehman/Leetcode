@@ -23,10 +23,10 @@ class Solution {
 
         StringBuilder ans = new StringBuilder();
 
-        for(char ch : st){
-            ans.append(ch);
+        while(!st.isEmpty()){
+            ans.append(st.pop());
         }
 
-        return ans.toString();
+        return ans.reverse().toString();
     }
 }
