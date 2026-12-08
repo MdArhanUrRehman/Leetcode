@@ -3,9 +3,7 @@ class Solution {
         int n = nums.length;
         Long prefix = 0L;
 
-        prefix = (long)nums[0];
-
-        for (int i = 1; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             prefix+= nums[i];
         }
 
