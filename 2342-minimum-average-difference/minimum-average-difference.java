@@ -1,24 +1,25 @@
 class Solution {
     public int minimumAverageDifference(int[] nums) {
         int n = nums.length;
-        Long prefix[] = new Long[n];
-        HashMap<Long, Integer> map = new HashMap<>();
+        Long prefix = 0L;
 
-        prefix[0] = (long)nums[0];
+        prefix = (long)nums[0];
 
         for (int i = 1; i < n; i++) {
-            prefix[i] = nums[i] + prefix[i - 1];
+            prefix+= nums[i];
         }
 
         Long min = Long.MAX_VALUE;
         int idx = -1;
+        Long sum = 0L;
 
         for (int i = 0; i < n; i++) {
+            sum+=nums[i];
             int leftSize = i + 1;
             int rightSize = n - i - 1;
 
-            Long left = prefix[i] / leftSize;
-            Long right = (prefix[n - 1] - prefix[i]) / (rightSize == 0 ? 1 : rightSize);
+            Long left = sum / leftSize;
+            Long right = (prefix - sum) / (rightSize == 0 ? 1 : rightSize);
 
             Long diff = Math.abs(left - right);
 
