@@ -22,19 +22,12 @@ class Solution {
 
             Long diff = Math.abs(left - right);
 
-            if (map.containsKey(diff)) {
-                if (i < map.get(diff)) {
-                    map.put(diff, i);
-                }
-            } else {
-                map.put(diff, i);
-            }
-
             if(diff < min){
                 min = Math.min(min, diff);
+                idx = i;
             }
         }
 
-        return map.get(min);
+        return idx;
     }
 }
